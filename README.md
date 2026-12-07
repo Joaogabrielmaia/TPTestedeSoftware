@@ -1,0 +1,149 @@
+# AgendaFácil
+
+API REST de agendamentos para uma barbearia, desenvolvida como Trabalho Final da disciplina de Teste de Software. O foco é avaliar a aplicação com **BDD**, **Fault Injection** e **Teste de Desempenho**.
+
+## Tecnologias
+
+| Camada | Tecnologia |
+|---|---|
+| API | Python 3.13 e FastAPI |
+| Persistência | SQLite |
+| Documentação da API | Swagger (gerado pelo FastAPI) |
+| BDD | pytest-bdd |
+| Fault Injection | pytest (`monkeypatch`) e bloqueio real do SQLite |
+| Desempenho | Locust |
+| Ambiente | Docker e Docker Compose |
+
+## Equipe
+
+| Nome | GitHub |
+|---|---|
+| João Gabriel Maia | [@Joaogabrielmaia](https://github.com/Joaogabrielmaia) |
+| João Vitor Santana Lopes | [@JoaoSantanaLopes](https://github.com/JoaoSantanaLopes) |
+| João Vitor Tolentino | [@tolentino77](https://github.com/tolentino77) |
+| Lucas Resende | [@lucasrsnd](https://github.com/lucasrsnd) |
+| Pedro Maia | [@PedroMaia312](https://github.com/PedroMaia312) |
+
+## Documentação
+
+| Assunto | Arquivo |
+|---|---|
+| **Relatório final (PDF, modelo SBC)** | [docs/relatorio-final.pdf](docs/relatorio-final.pdf) |
+| Slides da apresentação em vídeo (PDF) | [docs/slides-apresentacao.pdf](docs/slides-apresentacao.pdf) |
+| Checklist do enunciado (onde está cada item) | [docs/checklist.md](docs/checklist.md) |
+| Funcionalidades, regras de negócio e decisões | [docs/requisitos-e-regras.md](docs/requisitos-e-regras.md) |
+| Desafio 1: BDD | [docs/bdd.md](docs/bdd.md) |
+| Desafio 2: Fault Injection | [docs/fault-injection.md](docs/fault-injection.md) |
+| Desafio 3: Desempenho | [docs/desempenho.md](docs/desempenho.md) |
+| Evidências de execução | [evidence](evidence) e [performance/results](performance/results) |
+
+Os relatórios `.html` precisam ser baixados e abertos no navegador (o GitHub mostra apenas o código deles).
+
+![Swagger da API AgendaFácil](evidence/prints/swagger.png)
+
+## Executar com Docker (recomendado)
+
+Pré-requisito: Docker Desktop aberto.
+
+```bash
+docker compose up --build
+```
+
+- Swagger: http://localhost:8000/docs (a página do Swagger baixa os arquivos visuais de um CDN, então **precisa de internet**; a API em si funciona sem)
+- Parar: `Ctrl+C`. Os dados ficam salvos no volume; para apagá-los, `docker compose down --volumes`.
+
+### Testes automatizados
+
+```bash
+docker compose --profile tests run --rm --build tests
+```
+
+Executa BDD, Fault Injection e testes de API e grava em `evidence/` arquivos novos, com data e hora no nome. Os entregues e citados nos documentos são os de `20261206_234342`.
+
+### Testes de desempenho
+
+Precisam também de Python instalado na máquina (os scripts usam só a biblioteca padrão) e da porta 8000 livre.
+
+| Script | O que faz | Duração |
+|---|---|---|
+| `python performance/run_experiments.py` | Experimentos obrigatórios A (10 usuários) e B (30), em 3 sessões | cerca de 9 minutos |
+| `python performance/diagnose.py` | Repete o B com 1 e com 2 CPUs, para ver se o limite de CPU explica a lentidão | cerca de 9 minutos |
+| `python performance/run_write_experiment.py` | Experimento extra: criação de agendamentos com 10 e 30 usuários | cerca de 9 minutos |
+| `python performance/concurrency_check.py <rotulo>` | 3000 gravações simultâneas, para procurar erros de banco ocupado | cerca de 3 minutos |
+
+Os resultados vão para `performance/results/`. Atenção: os scripts apagam o volume do banco antes de cada execução.
+
+## Executar sem Docker
+
+Pré-requisito: Python 3.13 ou mais recente.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+# source .venv/bin/activate     # Linux e macOS
+python -m pip install -r requirements-dev.lock
+python -m uvicorn app.main:app --reload
+```
+
+Testes:
+
+```bash
+python -m pytest                                            # todos
+python -m pytest tests/bdd -vv --gherkin-terminal-reporter  # BDD
+python -m pytest tests/fault_injection -v --log-cli-level=WARNING
+python scripts/generate_evidence.py                 # gera as evidências
+```
+
+Estilo do código ([ruff](https://docs.astral.sh/ruff/), configurado em [ruff.toml](ruff.toml)):
+
+```bash
+python -m ruff check .            # aponta problemas
+python -m ruff format --check .   # confere a formatação
+```
+
+## Exemplo de uso
+
+No Swagger, em `POST /appointments`, clique em *Try it out*. O exemplo já vem preenchido com uma data válida (calculada pela API: uma semana à frente, de segunda a sábado). **Use a data que o Swagger preencher** e não copie a daqui, que só mostra o formato:
+
+```json
+{
+  "client_name": "Maria Silva",
+  "client_phone": "31999990000",
+  "service_id": 1,
+  "date": "AAAA-MM-DD",
+  "time": "10:00"
+}
+```
+
+Enviar o mesmo pedido de novo retorna `409 TIME_UNAVAILABLE`.
+
+## Variáveis de ambiente
+
+| Variável | Padrão | Uso |
+|---|---|---|
+| `DATABASE_PATH` | `data/agendafacil.db` | Arquivo do SQLite |
+| `DATABASE_TIMEOUT` | `5` | Segundos de espera por um bloqueio |
+| `APP_TIMEZONE` | `America/Sao_Paulo` | Fuso da barbearia |
+
+No Docker, os três containers também recebem `TZ=America/Sao_Paulo`, para que logs e relatórios saiam no mesmo fuso.
+
+## Estrutura
+
+```
+requirements*.txt   dependências diretas
+requirements*.lock  versões exatas de tudo (usadas na instalação)
+app/            código da API
+tests/bdd/      cenários Gherkin e passos
+tests/fault_injection/
+tests/api/      testes complementares das regras e de concorrência
+performance/    scripts e resultados do Locust
+scripts/        geração das evidências
+evidence/       saídas das execuções
+docs/           documentação
+```
+
+## Principais conclusões
+
+- As regras de negócio se mantiveram nos cenários testados, inclusive com 20 pedidos simultâneos para o mesmo horário.
+- Falhas antes do `COMMIT` não deixam dados parciais. Uma falha **depois** dele grava o agendamento e responde erro; para o cliente poder repetir sem prejuízo, implementamos a chave de idempotência (`Idempotency-Key`).
+- Com 10 e 30 usuários não houve erros. O p95 (mediana de 3 sessões) subiu de 10 para 100 ms. Com 30 usuários ele variou de 43 a 180 ms entre as sessões; repetindo a carga com 2 CPUs, ficou em 11 ou 12 ms. Detalhes em [docs/desempenho.md](docs/desempenho.md).

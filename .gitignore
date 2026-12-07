@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+*.db
+*.db-shm
+*.db-wal
+.ruff_cache/
+
+# Configuração local e segredos
+.env
+.vscode/
+.idea/
+
+# Resultados temporários (os oficiais ficam em pastas com data e hora)
+performance/results/_*/

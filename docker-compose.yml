@@ -1,0 +1,45 @@
+name: agendafacil
+
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "8000:8000"
+    environment:
+      APP_TIMEZONE: America/Sao_Paulo
+      TZ: America/Sao_Paulo # fuso dos logs
+    volumes:
+      - db-data:/srv/data
+    # Limites fixos para os experimentos de desempenho terem condições equivalentes
+    cpus: 1.0
+    mem_limit: 512m
+
+  tests:
+    profiles: ["tests"]
+    build:
+      context: .
+      target: test
+    environment:
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./evidence:/srv/evidence
+
+  locust:
+    profiles: ["performance"]
+    image: locustio/locust:2.48.0
+    environment:
+      TZ: America/Sao_Paulo # mesmo fuso nos relatórios e no restante das evidências
+    # Interface web em http://localhost:8089 quando executado sem --headless
+    ports:
+      - "8089:8089"
+    volumes:
+      - ./performance:/mnt/locust
+    command: -f /mnt/locust/locustfile.py --host http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db-data:

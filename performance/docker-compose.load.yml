@@ -1,0 +1,5 @@
+# Usado durante os testes de carga: o log de acesso (uma linha por requisição) fica
+# desligado, para o tempo medido não incluir a escrita no terminal.
+services:
+  api:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

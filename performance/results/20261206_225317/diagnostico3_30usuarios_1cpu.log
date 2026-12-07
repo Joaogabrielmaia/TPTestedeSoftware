@@ -1,0 +1,23 @@
+Início: 06/12/2026 23:07:49
+Usuários virtuais: 30 | Duração: 1m
+
+Container agendafacil-locust-run-d700fc026bc6 Creating 
+ Container agendafacil-locust-run-d700fc026bc6 Created 
+[2026-12-06 23:07:50,985] d50333f5404a/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-06 23:07:50,997] d50333f5404a/INFO/locust.main: Run time limit set to 60 seconds
+[2026-12-06 23:07:51,196] d50333f5404a/INFO/locust.runners: Ramping to 30 users at a rate of 30.00 per second
+[2026-12-06 23:07:51,200] d50333f5404a/INFO/locust.runners: All users spawned: {"AvailabilityUser": 30} (30 total users)
+[2026-12-06 23:08:50,661] d50333f5404a/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-06 23:08:50,790] d50333f5404a/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /appointments/availability                                                  5736     0(0.00%) |     14       3     370      5 |   96.09        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5736     0(0.00%) |     14       3     370      5 |   96.09        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /appointments/availability                                                          5      6      7      8     14     50    180    230    310    370    370   5736
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              5      6      7      8     14     50    180    230    310    370    370   5736

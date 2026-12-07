@@ -1,0 +1,223 @@
+Execução: 06/12/2026 23:43:42 (Brasília)
+Ambiente: Python 3.13.18 em Linux
+Comando: python -m pytest tests/bdd -vv --gherkin-terminal-reporter
+
+============================================ test session starts =============================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+metadata: {'Python': '3.13.18', 'Platform': 'Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'html': '4.2.0', 'bdd': '9.0.1', 'metadata': '3.1.1'}}
+rootdir: /srv
+configfile: pytest.ini
+plugins: anyio-4.16.0, html-4.2.0, bdd-9.0.1, metadata-3.1.1
+collecting ... collected 19 items
+
+tests/bdd/test_bdd.py::test_c06__cancelamento_libera_o_horário_rn06 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Cancelar agendamento (RF04)
+    Cenário: C06 - Cancelamento libera o horário (RN06)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        E que existe um agendamento ativo às "14:00"
+        Quando o cliente solicita o cancelamento do agendamento
+        Então o sistema deve confirmar o cancelamento
+        E o agendamento de "Maria Silva" às "14:00" deve estar registrado como cancelado
+        E o horário das "14:00" deve voltar a aparecer como disponível
+        E o cliente "João Souza" deve conseguir agendar às "14:00"
+        E o agendamento de "João Souza" às "14:00" deve estar registrado como confirmado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c07__impedir_o_cancelamento_repetido_rn05 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Cancelar agendamento (RF04)
+    Cenário: C07 - Impedir o cancelamento repetido (RN05)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        E que existe um agendamento ativo às "14:00"
+        Dado que o agendamento já foi cancelado
+        Quando o cliente solicita o cancelamento do agendamento
+        Então o sistema deve recusar e informar que o agendamento já foi cancelado
+        E o agendamento de "Maria Silva" às "14:00" deve estar registrado como cancelado
+        E a data do primeiro cancelamento não deve mudar
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c08__impedir_o_cancelamento_de_agendamento_inexistente_rn05 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Cancelar agendamento (RF04)
+    Cenário: C08 - Impedir o cancelamento de agendamento inexistente (RN05)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        E que existe um agendamento ativo às "14:00"
+        Quando o cliente solicita o cancelamento de um agendamento que não existe
+        Então o sistema deve recusar e informar que o agendamento não foi encontrado
+        E o agendamento de "Maria Silva" às "14:00" deve estar registrado como confirmado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c13__impedir_o_cancelamento_depois_que_o_atendimento_começou_rn10 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Cancelar agendamento (RF04)
+    Cenário: C13 - Impedir o cancelamento depois que o atendimento começou (RN10)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        E que existe um agendamento ativo às "14:00"
+        Dado que o atendimento já começou
+        Quando o cliente solicita o cancelamento do agendamento
+        Então o sistema deve recusar e informar que não é mais possível cancelar
+        E o agendamento de "Maria Silva" às "14:00" deve estar registrado como confirmado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c09__consultar_os_serviços_disponíveis_rf01 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Consultar serviços, agendamentos e disponibilidade (RF01, RF03, RF05)
+    Cenário: C09 - Consultar os serviços disponíveis (RF01)
+        Quando o cliente consulta os serviços
+        Então o sistema deve listar 5 serviços
+        E cada serviço deve apresentar nome, descrição, preço e duração
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c10__consultar_os_agendamentos_cadastrados_rf03 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Consultar serviços, agendamentos e disponibilidade (RF01, RF03, RF05)
+    Cenário: C10 - Consultar os agendamentos cadastrados (RF03)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        E que existe um agendamento ativo às "09:00"
+        Quando o barbeiro consulta os agendamentos
+        Então o sistema deve listar o agendamento de "Maria Silva" às "09:00"
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c11__disponibilidade_considera_a_duração_dos_serviços_rf05_rn04 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Consultar serviços, agendamentos e disponibilidade (RF01, RF03, RF05)
+    Cenário: C11 - Disponibilidade considera a duração dos serviços (RF05, RN04)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        E que existe um agendamento ativo às "10:00"
+        Quando o cliente consulta a disponibilidade para esse serviço
+        Então o horário das "09:00" deve aparecer na lista
+        E o horário das "11:00" deve aparecer na lista
+        Mas o horário das "09:15" não deve aparecer na lista
+        E o horário das "10:45" não deve aparecer na lista
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c01__agendamento_realizado_com_sucesso <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Realizar agendamento (RF02)
+    Cenário: C01 - Agendamento realizado com sucesso
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        Dado que o horário das "10:00" está disponível
+        Quando o cliente "Maria Silva" solicita um agendamento para as "10:00"
+        Então o sistema deve confirmar o agendamento
+        E o agendamento de "Maria Silva" às "10:00" deve estar registrado como confirmado
+        E deve existir apenas 1 agendamento registrado
+        E o horário das "10:00" não deve mais aparecer como disponível
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c02__impedir_agendamento_que_se_sobrepõe_a_outro_ativo_rn04 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Realizar agendamento (RF02)
+    Cenário: C02 - Impedir agendamento que se sobrepõe a outro ativo (RN04)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        Dado que existe um agendamento ativo às "10:00"
+        Quando o cliente "João Souza" solicita um agendamento para as "10:30"
+        Então o sistema deve recusar e informar que o horário não está disponível
+        E deve existir apenas 1 agendamento registrado
+        E o agendamento de "Maria Silva" às "10:00" deve estar registrado como confirmado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c03__impedir_agendamento_em_data_passada_rn03 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Realizar agendamento (RF02)
+    Cenário: C03 - Impedir agendamento em data passada (RN03)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        Quando o cliente "Maria Silva" solicita um agendamento para uma data passada
+        Então o sistema deve recusar e informar que esse horário já passou
+        E não deve existir agendamento registrado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c04__impedir_agendamento_de_serviço_não_cadastrado_rn02 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Realizar agendamento (RF02)
+    Cenário: C04 - Impedir agendamento de serviço não cadastrado (RN02)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        Quando o cliente solicita um agendamento para um serviço que não existe
+        Então o sistema deve recusar e informar que o serviço não está cadastrado
+        E não deve existir agendamento registrado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c05__exigir_nome_e_contato_válidos_do_cliente_rn01[-31999990000-nome] <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Realizar agendamento (RF02)
+    Esquema do Cenário: C05 - Exigir nome e contato válidos do cliente (RN01)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        Quando é solicitado um agendamento com nome "" e telefone "31999990000"
+        Então o sistema deve recusar e apontar um problema no nome do cliente
+        E não deve existir agendamento registrado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c05__exigir_nome_e_contato_válidos_do_cliente_rn01[..-31999990000-nome] <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Realizar agendamento (RF02)
+    Esquema do Cenário: C05 - Exigir nome e contato válidos do cliente (RN01)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        Quando é solicitado um agendamento com nome ".." e telefone "31999990000"
+        Então o sistema deve recusar e apontar um problema no nome do cliente
+        E não deve existir agendamento registrado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c05__exigir_nome_e_contato_válidos_do_cliente_rn01[Maria Silva--telefone] <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Realizar agendamento (RF02)
+    Esquema do Cenário: C05 - Exigir nome e contato válidos do cliente (RN01)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        Quando é solicitado um agendamento com nome "Maria Silva" e telefone ""
+        Então o sistema deve recusar e apontar um problema no telefone do cliente
+        E não deve existir agendamento registrado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c05__exigir_nome_e_contato_válidos_do_cliente_rn01[Maria Silva-0000000000-telefone] <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Realizar agendamento (RF02)
+    Esquema do Cenário: C05 - Exigir nome e contato válidos do cliente (RN01)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        Quando é solicitado um agendamento com nome "Maria Silva" e telefone "0000000000"
+        Então o sistema deve recusar e apontar um problema no telefone do cliente
+        E não deve existir agendamento registrado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c12__impedir_agendamento_em_horário_de_hoje_que_já_passou_rn03 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Realizar agendamento (RF02)
+    Cenário: C12 - Impedir agendamento em horário de hoje que já passou (RN03)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        Dado que agora são "12:00" de um dia de atendimento
+        Quando o cliente "Maria Silva" solicita um agendamento para hoje às "11:00"
+        Então o sistema deve recusar e informar que esse horário já passou
+        E o primeiro horário disponível para hoje deve ser "12:15"
+        E não deve existir agendamento registrado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c14__impedir_atendimento_que_terminaria_depois_do_fechamento_rn08 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Realizar agendamento (RF02)
+    Cenário: C14 - Impedir atendimento que terminaria depois do fechamento (RN08)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        Quando o cliente "Maria Silva" solicita um agendamento para as "17:30"
+        Então o sistema deve recusar e informar que o atendimento precisa estar dentro do horário de funcionamento
+        E não deve existir agendamento registrado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c15__impedir_agendamento_aos_domingos_rn08 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Realizar agendamento (RF02)
+    Cenário: C15 - Impedir agendamento aos domingos (RN08)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        Quando o cliente "Maria Silva" solicita um agendamento para um domingo
+        Então o sistema deve recusar e informar que a barbearia não abre aos domingos
+        E não deve existir agendamento registrado
+    PASSED
+
+
+tests/bdd/test_bdd.py::test_c16__impedir_horário_fora_do_intervalo_de_15_minutos_rn09 <- ../usr/local/lib/python3.13/site-packages/pytest_bdd/scenario.py 
+Funcionalidade: Realizar agendamento (RF02)
+    Cenário: C16 - Impedir horário fora do intervalo de 15 minutos (RN09)
+        Dado que existe o serviço "Corte e barba" cadastrado com duração de 60 minutos
+        Quando o cliente "Maria Silva" solicita um agendamento para as "10:10"
+        Então o sistema deve recusar e informar que os horários começam de 15 em 15 minutos
+        E não deve existir agendamento registrado
+    PASSED
+
+
+--------------- Generated html report: file:///srv/evidence/bdd/relatorio_20261206_234342.html ---------------
+============================================= 19 passed in 1.61s =============================================

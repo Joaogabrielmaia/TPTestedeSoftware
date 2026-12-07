@@ -1,0 +1,4 @@
+# Usado apenas por diagnose.py
+services:
+  api:
+    cpus: 2.0

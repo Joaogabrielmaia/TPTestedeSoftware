@@ -1,0 +1,18 @@
+Gravação simultânea (antes_do_wal)
+Início: 06/12/2026 21:36:36
+300 pedidos por rodada, 30 ao mesmo tempo, 10 rodadas
+
+rodada | respostas por status | duração (s) | falhas de banco no log da API
+1 | {201: 299, 503: 1} | 7.9 | 1
+    Falha no banco em POST /appointments: OperationalError('database is locked')
+2 | {201: 300} | 4.7 | 0
+3 | {201: 300} | 3.9 | 0
+4 | {201: 300} | 4.6 | 0
+5 | {201: 300} | 4.6 | 0
+6 | {201: 300} | 4.5 | 0
+7 | {201: 300} | 4.7 | 0
+8 | {201: 300} | 4.4 | 0
+9 | {201: 300} | 4.4 | 0
+10 | {201: 300} | 4.2 | 0
+
+Total: {201: 2999, 503: 1}

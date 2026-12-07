@@ -1,0 +1,8 @@
+*
+!requirements.lock
+!requirements-dev.lock
+!pytest.ini
+!app/
+!tests/
+!scripts/
+**/__pycache__

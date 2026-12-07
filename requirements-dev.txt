@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==9.2.0
+pytest-bdd==9.0.1
+pytest-html==4.2.0
+httpx2==2.18.0
+ruff==0.17.6

@@ -1,0 +1,12 @@
+Sistema operacional: Windows 10.0.26300
+Processador: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+Memória RAM (GB): 32
+Plano de energia: GUID do Esquema de Energia: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)
+Modo de energia na tomada: Melhor desempenho
+Estado da bateria (2 = na tomada): 2
+Uso do processador antes da carga (%): 6
+Docker: 29.10.1
+Núcleos disponíveis ao Docker: 12
+Limite de CPU do container da API: 1
+Limite de memória do container da API (MB): 512
+Comando da API: uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log

@@ -1,0 +1,17 @@
+Gravação simultânea (depois_do_wal)
+Início: 06/12/2026 21:40:19
+300 pedidos por rodada, 30 ao mesmo tempo, 10 rodadas
+
+rodada | respostas por status | duração (s) | falhas de banco no log da API
+1 | {201: 300} | 7.5 | 0
+2 | {201: 300} | 4.4 | 0
+3 | {201: 300} | 4.9 | 0
+4 | {201: 300} | 4.5 | 0
+5 | {201: 300} | 4.8 | 0
+6 | {201: 300} | 4.5 | 0
+7 | {201: 300} | 4.3 | 0
+8 | {201: 300} | 4.5 | 0
+9 | {201: 300} | 4.3 | 0
+10 | {201: 300} | 4.4 | 0
+
+Total: {201: 3000}

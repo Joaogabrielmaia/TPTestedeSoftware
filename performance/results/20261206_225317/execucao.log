@@ -1,0 +1,19 @@
+22:53:20 Sessão 1: recriando o banco e aquecendo
+22:53:44 Sessão 1: experimento A (10 usuários)
+22:54:48   {'experimento': 'A', 'sessao': 1, 'usuarios': 10, 'requisicoes': 1943, 'falhas': 0, 'media_ms': 5.83, 'mediana_ms': 5.0, 'p95_ms': 10.0, 'p99_ms': 17.0, 'max_ms': 79.9, 'rps': 32.59, 'taxa_erros_pct': 0.0, 'cpu_api_media_pct': 18.2, 'cpu_api_max_pct': 55.9, 'periodos': 610, 'periodos_pausados': 45}
+22:54:48 Sessão 1: experimento B (30 usuários)
+22:55:51   {'experimento': 'B', 'sessao': 1, 'usuarios': 30, 'requisicoes': 5494, 'falhas': 0, 'media_ms': 24.8, 'mediana_ms': 5.0, 'p95_ms': 180.0, 'p99_ms': 310.0, 'max_ms': 458.82, 'rps': 92.21, 'taxa_erros_pct': 0.0, 'cpu_api_media_pct': 33.9, 'cpu_api_max_pct': 49.1, 'periodos': 609, 'periodos_pausados': 107}
+22:55:51 Sessão 1: linhas de log de acesso na API = 0
+22:56:21 Sessão 2: recriando o banco e aquecendo
+22:56:47 Sessão 2: experimento A (10 usuários)
+22:57:50   {'experimento': 'A', 'sessao': 2, 'usuarios': 10, 'requisicoes': 1939, 'falhas': 0, 'media_ms': 5.87, 'mediana_ms': 5.0, 'p95_ms': 11.0, 'p99_ms': 16.0, 'max_ms': 75.96, 'rps': 32.5, 'taxa_erros_pct': 0.0, 'cpu_api_media_pct': 18.2, 'cpu_api_max_pct': 53.9, 'periodos': 612, 'periodos_pausados': 44}
+22:57:50 Sessão 2: experimento B (30 usuários)
+22:58:52   {'experimento': 'B', 'sessao': 2, 'usuarios': 30, 'requisicoes': 5661, 'falhas': 0, 'media_ms': 16.28, 'mediana_ms': 5.0, 'p95_ms': 100.0, 'p99_ms': 240.0, 'max_ms': 292.65, 'rps': 94.91, 'taxa_erros_pct': 0.0, 'cpu_api_media_pct': 39.1, 'cpu_api_max_pct': 101.6, 'periodos': 608, 'periodos_pausados': 85}
+22:58:53 Sessão 2: linhas de log de acesso na API = 0
+22:59:23 Sessão 3: recriando o banco e aquecendo
+22:59:48 Sessão 3: experimento A (10 usuários)
+23:00:52   {'experimento': 'A', 'sessao': 3, 'usuarios': 10, 'requisicoes': 1935, 'falhas': 0, 'media_ms': 5.9, 'mediana_ms': 5.0, 'p95_ms': 10.0, 'p99_ms': 16.0, 'max_ms': 109.47, 'rps': 32.45, 'taxa_erros_pct': 0.0, 'cpu_api_media_pct': 17.6, 'cpu_api_max_pct': 53.6, 'periodos': 611, 'periodos_pausados': 42}
+23:00:52 Sessão 3: experimento B (30 usuários)
+23:01:54   {'experimento': 'B', 'sessao': 3, 'usuarios': 30, 'requisicoes': 5700, 'falhas': 0, 'media_ms': 11.99, 'mediana_ms': 5.0, 'p95_ms': 43.0, 'p99_ms': 160.0, 'max_ms': 294.83, 'rps': 95.56, 'taxa_erros_pct': 0.0, 'cpu_api_media_pct': 39.0, 'cpu_api_max_pct': 87.6, 'periodos': 609, 'periodos_pausados': 79}
+23:01:54 Sessão 3: linhas de log de acesso na API = 0
+23:01:56 Resultados em performance\results\20261206_225317
