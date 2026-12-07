@@ -2,6 +2,20 @@
 
 API REST de agendamentos para uma barbearia, desenvolvida como Trabalho Final da disciplina de Teste de Software. O foco é avaliar a aplicação com **BDD**, **Fault Injection** e **Teste de Desempenho**.
 
+## O que o sistema faz
+
+Barbearia com um profissional, de segunda a sábado, das 08:00 às 18:00. Não há interface gráfica: o uso é pelo Swagger.
+
+| Funcionalidade | Endpoint |
+|---|---|
+| RF01: consultar serviços | `GET /services` |
+| RF02: realizar agendamento | `POST /appointments` |
+| RF03: consultar agendamentos | `GET /appointments` e `GET /appointments/{appointment_id}` |
+| RF04: cancelar agendamento | `PATCH /appointments/{appointment_id}/cancel` |
+| RF05: verificar horários livres | `GET /appointments/availability` |
+
+Há também `GET /health`, para saber se a API está no ar. As 14 regras de negócio estão em [docs/requisitos-e-regras.md](docs/requisitos-e-regras.md).
+
 ## Tecnologias
 
 | Camada | Tecnologia |
@@ -40,6 +54,20 @@ API REST de agendamentos para uma barbearia, desenvolvida como Trabalho Final da
 Os relatórios `.html` precisam ser baixados e abertos no navegador (o GitHub mostra apenas o código deles).
 
 ![Swagger da API AgendaFácil](evidence/prints/swagger.png)
+
+## Testes em execução
+
+**BDD:** 16 cenários, 19 execuções.
+
+<img src="evidence/prints/relatorio-bdd.png" alt="Relatório com os 19 testes BDD aprovados" width="800">
+
+**Fault Injection:** 8 cenários.
+
+<img src="evidence/prints/relatorio-fault-injection.png" alt="Relatório com os 8 testes de Fault Injection aprovados" width="800">
+
+**Desempenho:** relatório do Locust de uma das execuções com 30 usuários. Os números comparados nos documentos são a mediana de 3 sessões.
+
+<img src="evidence/prints/locust-experimento-B.png" alt="Relatório do Locust com 30 usuários, sem falhas" width="800">
 
 ## Executar com Docker (recomendado)
 
