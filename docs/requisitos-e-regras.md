@@ -56,7 +56,11 @@ Há também o `GET /health`, usado pelo Docker para saber se a API está pronta.
 
 ## Fora do escopo
 
-Autenticação, pagamento, notificações e interface gráfica (não obrigatórios no enunciado). Como não há autenticação, qualquer pessoa pode consultar e cancelar agendamentos: a API não está pronta para uso público.
+Autenticação, pagamento e notificações (não obrigatórios no enunciado). Como não há autenticação, qualquer pessoa pode consultar e cancelar agendamentos: a API não está pronta para uso público.
+
+## Interface web (extra)
+
+A interface gráfica não é obrigatória. Incluímos uma página em `/` (`app/static/`), em HTML, CSS e JavaScript sem bibliotecas, para RF01 a RF05. Ela só chama os endpoints da API e mostra as respostas: nenhuma regra de negócio é repetida no navegador. O nome do cliente é exibido sempre como texto, nunca como HTML. Ao repetir um pedido que ficou sem resposta, envia a mesma `Idempotency-Key` (RN14). Os testes dela estão em [tests/api/test_interface.py](../tests/api/test_interface.py).
 
 ## Arquitetura
 

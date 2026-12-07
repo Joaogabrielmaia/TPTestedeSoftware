@@ -4,7 +4,7 @@
 
 - Cenários: [tests/bdd/features](../tests/bdd/features)
 - Automação dos passos: [tests/bdd/test_bdd.py](../tests/bdd/test_bdd.py)
-- Evidências: [execucao_20261206_234342.txt](../evidence/bdd/execucao_20261206_234342.txt) e [relatorio_20261206_234342.html](../evidence/bdd/relatorio_20261206_234342.html)
+- Evidências: [execucao_20261207_013518.txt](../evidence/bdd/execucao_20261207_013518.txt) e [relatorio_20261207_013518.html](../evidence/bdd/relatorio_20261207_013518.html)
 
 ## Cenários implementados
 

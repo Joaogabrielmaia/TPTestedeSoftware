@@ -1,4 +1,4 @@
-Execução: 06/12/2026 23:43:42 (Brasília)
+Execução: 07/12/2026 01:35:18 (Brasília)
 Ambiente: Python 3.13.18 em Linux
 Comando: python -m pytest tests/bdd -vv --gherkin-terminal-reporter
 
@@ -219,5 +219,5 @@ Funcionalidade: Realizar agendamento (RF02)
     PASSED
 
 
---------------- Generated html report: file:///srv/evidence/bdd/relatorio_20261206_234342.html ---------------
-============================================= 19 passed in 1.61s =============================================
+--------------- Generated html report: file:///srv/evidence/bdd/relatorio_20261207_013518.html ---------------
+============================================= 19 passed in 1.65s =============================================

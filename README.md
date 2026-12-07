@@ -4,7 +4,7 @@ API REST de agendamentos para uma barbearia, desenvolvida como Trabalho Final da
 
 ## O que o sistema faz
 
-Barbearia com um profissional, de segunda a sábado, das 08:00 às 18:00. Não há interface gráfica: o uso é pelo Swagger.
+Barbearia com um profissional, de segunda a sábado, das 08:00 às 18:00. O uso é pela interface web ou pelo Swagger.
 
 | Funcionalidade | Endpoint |
 |---|---|
@@ -16,6 +16,18 @@ Barbearia com um profissional, de segunda a sábado, das 08:00 às 18:00. Não h
 
 Há também `GET /health`, para saber se a API está no ar. As 14 regras de negócio estão em [docs/requisitos-e-regras.md](docs/requisitos-e-regras.md).
 
+## Interface web
+
+Em http://localhost:8000 há uma página para escolher o serviço, ver os horários livres, agendar, consultar e cancelar. Ela usa os mesmos endpoints do Swagger e mostra, embaixo, o que enviou e recebeu. As regras de negócio ficam só na API. O enunciado não exige interface gráfica: é um extra.
+
+**Agendamento confirmado**
+
+<img src="evidence/prints/interface-agendamento.png" alt="Interface com um agendamento confirmado e a agenda do dia" width="800">
+
+**Horário em conflito é recusado**
+
+<img src="evidence/prints/interface-conflito.png" alt="Interface mostrando a recusa de um horário já ocupado" width="800">
+
 ## Tecnologias
 
 | Camada | Tecnologia |
@@ -23,6 +35,7 @@ Há também `GET /health`, para saber se a API está no ar. As 14 regras de neg�
 | API | Python 3.13 e FastAPI |
 | Persistência | SQLite |
 | Documentação da API | Swagger (gerado pelo FastAPI) |
+| Interface web | HTML, CSS e JavaScript, sem bibliotecas |
 | BDD | pytest-bdd |
 | Fault Injection | pytest (`monkeypatch`) e bloqueio real do SQLite |
 | Desempenho | Locust |
@@ -77,6 +90,7 @@ Pré-requisito: Docker Desktop aberto.
 docker compose up --build
 ```
 
+- Interface web: http://localhost:8000
 - Swagger: http://localhost:8000/docs (a página do Swagger baixa os arquivos visuais de um CDN, então **precisa de internet**; a API em si funciona sem)
 - Parar: `Ctrl+C`. Os dados ficam salvos no volume; para apagá-los, `docker compose down --volumes`.
 
@@ -86,7 +100,7 @@ docker compose up --build
 docker compose --profile tests run --rm --build tests
 ```
 
-Executa BDD, Fault Injection e testes de API e grava em `evidence/` arquivos novos, com data e hora no nome. Os entregues e citados nos documentos são os de `20261206_234342`.
+Executa BDD, Fault Injection e testes de API e grava em `evidence/` arquivos novos, com data e hora no nome. Os entregues e citados nos documentos são os de `20261207_013518`.
 
 ### Testes de desempenho
 
@@ -161,6 +175,7 @@ No Docker, os três containers também recebem `TZ=America/Sao_Paulo`, para que 
 requirements*.txt   dependências diretas
 requirements*.lock  versões exatas de tudo (usadas na instalação)
 app/            código da API
+app/static/     interface web
 tests/bdd/      cenários Gherkin e passos
 tests/fault_injection/
 tests/api/      testes complementares das regras e de concorrência

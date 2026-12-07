@@ -3,11 +3,12 @@
 import logging
 import sqlite3
 from contextlib import asynccontextmanager
+from pathlib import Path as FilePath
 from typing import Annotated
 
 from fastapi import FastAPI, Header, Path, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException
 from starlette.routing import Match
 
@@ -26,6 +27,8 @@ from app.schemas import (
 )
 
 logger = logging.getLogger("agendafacil")
+
+STATIC = FilePath(__file__).parent / "static"  # interface web
 
 
 @asynccontextmanager
@@ -155,9 +158,20 @@ async def handle_unexpected_error(request: Request, error: Exception):
     )
 
 
+# Interface web: uma página que consome os mesmos endpoints, fora do Swagger
 @app.get("/", include_in_schema=False)
-def root():
-    return RedirectResponse("/docs")
+def web_page():
+    return FileResponse(STATIC / "index.html", media_type="text/html")
+
+
+@app.get("/app.js", include_in_schema=False)
+def web_script():
+    return FileResponse(STATIC / "app.js", media_type="text/javascript")
+
+
+@app.get("/style.css", include_in_schema=False)
+def web_style():
+    return FileResponse(STATIC / "style.css", media_type="text/css")
 
 
 @app.get(

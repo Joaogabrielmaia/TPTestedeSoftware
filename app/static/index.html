@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgendaFácil</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AgendaFácil</h1>
+      <p>Barbearia · segunda a sábado, das 08:00 às 18:00</p>
+    </div>
+    <a href="/docs" target="_blank" rel="noopener">Abrir o Swagger</a>
+  </header>
+
+  <main>
+    <section class="painel">
+      <h2>Novo agendamento</h2>
+
+      <h3>1. Serviço</h3>
+      <div id="services" class="servicos" role="radiogroup" aria-label="Serviço"></div>
+
+      <h3>2. Dia e horário</h3>
+      <form id="booking" novalidate>
+        <label>Data
+          <input type="date" id="date">
+        </label>
+        <p class="rotulo">Horários livres</p>
+        <div id="slots" class="horarios" aria-live="polite"></div>
+
+        <h3>3. Seus dados</h3>
+        <label>Horário
+          <input type="text" id="time" placeholder="HH:MM" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>Nome
+          <input type="text" id="name" placeholder="Maria Silva" autocomplete="off">
+        </label>
+        <label>Telefone (só números, com DDD)
+          <input type="text" id="phone" placeholder="31999990000" inputmode="numeric" autocomplete="off">
+        </label>
+        <button type="submit" id="submit">Confirmar agendamento</button>
+      </form>
+      <p id="message" class="aviso" role="status" hidden></p>
+    </section>
+
+    <section class="painel">
+      <h2>Agenda</h2>
+      <div class="filtros">
+        <label>Data
+          <input type="date" id="filter-date">
+        </label>
+        <label>Situação
+          <select id="filter-status">
+            <option value="">Todas</option>
+            <option value="CONFIRMED">Confirmados</option>
+            <option value="CANCELLED">Cancelados</option>
+          </select>
+        </label>
+        <button type="button" id="clear-filters" class="secundario">Limpar filtros</button>
+      </div>
+      <p id="list-note" class="nota"></p>
+      <ul id="appointments" class="agenda"></ul>
+    </section>
+
+    <section class="painel largo">
+      <h2>Resposta da API</h2>
+      <p class="nota">O que a última ação enviou e recebeu: a tela usa os mesmos endpoints do Swagger.</p>
+      <p id="request" class="requisicao">Nenhuma ação ainda.</p>
+      <pre id="response"></pre>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

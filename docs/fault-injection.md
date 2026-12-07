@@ -3,7 +3,7 @@
 **Técnica:** o `monkeypatch` do pytest substitui, durante o teste, uma função da aplicação por outra que falha ou demora. No FI07 só o comando `COMMIT` da conexão falha. O FI05 não usa substituição: ele bloqueia o arquivo do banco de verdade.
 
 - Testes: [tests/fault_injection/test_fault_injection.py](../tests/fault_injection/test_fault_injection.py)
-- Evidências: [execucao_20261206_234342.txt](../evidence/fault-injection/execucao_20261206_234342.txt) (mostra a falha injetada, o log da aplicação, a resposta e o estado do banco) e [relatorio_20261206_234342.html](../evidence/fault-injection/relatorio_20261206_234342.html)
+- Evidências: [execucao_20261207_013518.txt](../evidence/fault-injection/execucao_20261207_013518.txt) (mostra a falha injetada, o log da aplicação, a resposta e o estado do banco) e [relatorio_20261207_013518.html](../evidence/fault-injection/relatorio_20261207_013518.html)
 - Executar: `python -m pytest tests/fault_injection -v --log-cli-level=WARNING`
 
 ## Visão geral

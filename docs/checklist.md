@@ -11,6 +11,7 @@ Cada item exigido e onde ele está no repositório.
 | Funcionalidades escolhidas | RF01 a RF05 | [requisitos-e-regras.md](requisitos-e-regras.md), [app/services.py](../app/services.py) |
 | Regras adaptadas ou complementadas documentadas | RN01 a RN14 | [requisitos-e-regras.md](requisitos-e-regras.md) |
 | Demonstração por Swagger ou Postman | Swagger em `/docs` | [print](../evidence/prints/swagger.png) |
+| Interface gráfica (não exigida) | Feito, em `/` | [app/static](../app/static), [print](../evidence/prints/interface-agendamento.png) |
 | Docker (recomendado) | Feito | [Dockerfile](../Dockerfile), [docker-compose.yml](../docker-compose.yml) |
 
 ## Desafio 1: BDD
@@ -24,7 +25,7 @@ Cada item exigido e onde ele está no repositório.
 | Estrutura Dado, Quando, Então | Feito | arquivos `.feature` |
 | Descrição dos cenários | Feito | [bdd.md](bdd.md) |
 | Código dos testes | Feito | [tests/bdd/test_bdd.py](../tests/bdd/test_bdd.py) |
-| Evidências | Feito | [execução](../evidence/bdd/execucao_20261206_234342.txt), [relatório](../evidence/bdd/relatorio_20261206_234342.html), [print](../evidence/prints/relatorio-bdd.png) |
+| Evidências | Feito | [execução](../evidence/bdd/execucao_20261207_013518.txt), [relatório](../evidence/bdd/relatorio_20261207_013518.html), [print](../evidence/prints/relatorio-bdd.png) |
 
 ## Desafio 2: Fault Injection
 
@@ -34,7 +35,7 @@ Cada item exigido e onde ele está no repositório.
 | Funcionalidade e ponto identificados | Feito | [fault-injection.md](fault-injection.md) |
 | Falha definida | Feito | idem |
 | Comportamento esperado descrito | Feito | idem |
-| Teste implementado e executado | Feito | [execução](../evidence/fault-injection/execucao_20261206_234342.txt), [relatório](../evidence/fault-injection/relatorio_20261206_234342.html), [print](../evidence/prints/relatorio-fault-injection.png) |
+| Teste implementado e executado | Feito | [execução](../evidence/fault-injection/execucao_20261207_013518.txt), [relatório](../evidence/fault-injection/relatorio_20261207_013518.html), [print](../evidence/prints/relatorio-fault-injection.png) |
 | Resposta e consistência dos dados verificadas | Feito em todos | testes |
 | Análise e melhorias | Feito por cenário | [fault-injection.md](fault-injection.md) |
 

@@ -1,4 +1,4 @@
-Execução: 06/12/2026 23:43:42 (Brasília)
+Execução: 07/12/2026 01:35:18 (Brasília)
 Ambiente: Python 3.13.18 em Linux
 Comando: python -m pytest tests/fault_injection -v --log-cli-level=WARNING
 
@@ -13,7 +13,7 @@ collecting ... collected 8 items
 tests/fault_injection/test_fault_injection.py::test_fi01_excecao_ao_persistir_o_agendamento 
 ----------------------------------------------- live log call ------------------------------------------------
 WARNING  fault_injection:test_fault_injection.py:26 FALHA INJETADA em insert_appointment: OperationalError('disk I/O error')
-ERROR    agendafacil:main.py:152 Erro inesperado em POST /appointments
+ERROR    agendafacil:main.py:155 Erro inesperado em POST /appointments
 Traceback (most recent call last):
   File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
     await app(scope, receive, sender)
@@ -50,7 +50,7 @@ Traceback (most recent call last):
     result = context.run(func, *args)
   File "/usr/local/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
     return function(**arguments)
-  File "/srv/app/main.py", line 208, in post_appointment
+  File "/srv/app/main.py", line 222, in post_appointment
     return services.create_appointment(data, idempotency_key)
            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
   File "/srv/app/services.py", line 95, in create_appointment
@@ -74,7 +74,7 @@ PASSED                                                                          
 tests/fault_injection/test_fault_injection.py::test_fi02_falha_depois_do_insert_e_antes_do_commit 
 ----------------------------------------------- live log call ------------------------------------------------
 WARNING  fault_injection:test_fault_injection.py:80 FALHA INJETADA após o INSERT e antes do COMMIT
-ERROR    agendafacil:main.py:152 Erro inesperado em POST /appointments
+ERROR    agendafacil:main.py:155 Erro inesperado em POST /appointments
 Traceback (most recent call last):
   File "/usr/local/lib/python3.13/site-packages/starlette/middleware/errors.py", line 164, in __call__
     await self.app(scope, receive, _send)
@@ -137,7 +137,7 @@ Traceback (most recent call last):
     result = context.run(func, *args)
   File "/usr/local/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
     return function(**arguments)
-  File "/srv/app/main.py", line 208, in post_appointment
+  File "/srv/app/main.py", line 222, in post_appointment
     return services.create_appointment(data, idempotency_key)
            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
   File "/srv/app/services.py", line 98, in create_appointment
@@ -151,7 +151,7 @@ PASSED                                                                          
 tests/fault_injection/test_fault_injection.py::test_fi03_falha_ao_atualizar_o_status_no_cancelamento 
 ----------------------------------------------- live log call ------------------------------------------------
 WARNING  fault_injection:test_fault_injection.py:107 FALHA INJETADA após o UPDATE do cancelamento
-ERROR    agendafacil:main.py:152 Erro inesperado em PATCH /appointments/1/cancel
+ERROR    agendafacil:main.py:155 Erro inesperado em PATCH /appointments/1/cancel
 Traceback (most recent call last):
   File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
     await app(scope, receive, sender)
@@ -188,7 +188,7 @@ Traceback (most recent call last):
     result = context.run(func, *args)
   File "/usr/local/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
     return function(**arguments)
-  File "/srv/app/main.py", line 258, in patch_cancel_appointment
+  File "/srv/app/main.py", line 272, in patch_cancel_appointment
     return services.cancel_appointment(appointment_id)
            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
   File "/srv/app/services.py", line 135, in cancel_appointment
@@ -203,7 +203,7 @@ PASSED                                                                          
 tests/fault_injection/test_fault_injection.py::test_fi04_falha_na_verificacao_de_conflito 
 ----------------------------------------------- live log call ------------------------------------------------
 WARNING  fault_injection:test_fault_injection.py:26 FALHA INJETADA em find_active_between: DatabaseError('database disk image is malformed')
-ERROR    agendafacil:main.py:152 Erro inesperado em POST /appointments
+ERROR    agendafacil:main.py:155 Erro inesperado em POST /appointments
 Traceback (most recent call last):
   File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
     await app(scope, receive, sender)
@@ -240,7 +240,7 @@ Traceback (most recent call last):
     result = context.run(func, *args)
   File "/usr/local/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
     return function(**arguments)
-  File "/srv/app/main.py", line 208, in post_appointment
+  File "/srv/app/main.py", line 222, in post_appointment
     return services.create_appointment(data, idempotency_key)
            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
   File "/srv/app/services.py", line 95, in create_appointment
@@ -257,7 +257,7 @@ PASSED                                                                          
 tests/fault_injection/test_fault_injection.py::test_fi05_banco_bloqueado_por_outro_processo 
 ----------------------------------------------- live log call ------------------------------------------------
 WARNING  fault_injection:test_fault_injection.py:153 FALHA INJETADA: bloqueio exclusivo no arquivo do banco
-ERROR    agendafacil:main.py:141 Falha no banco em POST /appointments: OperationalError('database is locked')
+ERROR    agendafacil:main.py:144 Falha no banco em POST /appointments: OperationalError('database is locked')
 WARNING  fault_injection:test_fault_injection.py:34 RESPOSTA OBSERVADA: HTTP 503 {'error': {'code': 'DATABASE_UNAVAILABLE', 'message': 'Não foi possível acessar os dados. Tente novamente em instantes.'}}
 WARNING  fault_injection:test_fault_injection.py:34 RESPOSTA OBSERVADA: HTTP 200 [{'id': 1, 'name': 'Corte masculino', 'description': 'Corte com tesoura ou máquina', 'price': 40.0, 'duration_minutes': 30}, {'id': 2, 'name': 'Barba', 'description': 'Modelagem de barba com toalha quente', 'price': 30.0, 'duration_minutes': 30}, {'id': 3, 'name': 'Corte e barba', 'description': 'Combo de corte masculino e barba', 'price': 65.0, 'duration_minutes': 60}, {'id': 4, 'name': 'Sobrancelha', 'description': 'Design de sobrancelha', 'price': 15.0, 'duration_minutes': 15}, {'id': 5, 'name': 'Coloração', 'description': 'Aplicação de tintura no cabelo', 'price': 90.0, 'duration_minutes': 90}]
 WARNING  fault_injection:test_fault_injection.py:34 RESPOSTA OBSERVADA: HTTP 200 {'status': 'ok'}
@@ -266,7 +266,7 @@ PASSED                                                                          
 tests/fault_injection/test_fault_injection.py::test_fi06_falha_depois_do_commit_perde_a_resposta 
 ----------------------------------------------- live log call ------------------------------------------------
 WARNING  fault_injection:test_fault_injection.py:26 FALHA INJETADA em to_appointment: RuntimeError('erro ao montar a resposta')
-ERROR    agendafacil:main.py:152 Erro inesperado em POST /appointments
+ERROR    agendafacil:main.py:155 Erro inesperado em POST /appointments
 Traceback (most recent call last):
   File "/usr/local/lib/python3.13/site-packages/starlette/middleware/errors.py", line 164, in __call__
     await self.app(scope, receive, _send)
@@ -329,7 +329,7 @@ Traceback (most recent call last):
     result = context.run(func, *args)
   File "/usr/local/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
     return function(**arguments)
-  File "/srv/app/main.py", line 208, in post_appointment
+  File "/srv/app/main.py", line 222, in post_appointment
     return services.create_appointment(data, idempotency_key)
            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
   File "/srv/app/services.py", line 99, in create_appointment
@@ -339,13 +339,13 @@ Traceback (most recent call last):
 RuntimeError: erro ao montar a resposta
 WARNING  fault_injection:test_fault_injection.py:34 RESPOSTA OBSERVADA: HTTP 500 {'error': {'code': 'INTERNAL_ERROR', 'message': 'Ocorreu um erro interno ao processar a solicitação.'}}
 WARNING  fault_injection:test_fault_injection.py:38 AGENDAMENTOS NO BANCO: 1
-WARNING  fault_injection:test_fault_injection.py:34 RESPOSTA OBSERVADA: HTTP 201 {'id': 1, 'client_name': 'Maria Silva', 'client_phone': '31999990000', 'service_id': 1, 'service_name': 'Corte masculino', 'starts_at': '2026-12-14T10:00:00', 'ends_at': '2026-12-14T10:30:00', 'status': 'CONFIRMED', 'created_at': '2026-12-06T23:43:49', 'cancelled_at': None}
+WARNING  fault_injection:test_fault_injection.py:34 RESPOSTA OBSERVADA: HTTP 201 {'id': 1, 'client_name': 'Maria Silva', 'client_phone': '31999990000', 'service_id': 1, 'service_name': 'Corte masculino', 'starts_at': '2026-12-14T10:00:00', 'ends_at': '2026-12-14T10:30:00', 'status': 'CONFIRMED', 'created_at': '2026-12-07T01:35:25', 'cancelled_at': None}
 WARNING  fault_injection:test_fault_injection.py:38 AGENDAMENTOS NO BANCO: 1
 PASSED                                                                                                 [ 75%]
 tests/fault_injection/test_fault_injection.py::test_fi07_falha_no_proprio_commit 
 ----------------------------------------------- live log call ------------------------------------------------
 WARNING  fault_injection:test_fault_injection.py:212 FALHA INJETADA no COMMIT
-ERROR    agendafacil:main.py:152 Erro inesperado em POST /appointments
+ERROR    agendafacil:main.py:155 Erro inesperado em POST /appointments
 Traceback (most recent call last):
   File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
     await app(scope, receive, sender)
@@ -382,7 +382,7 @@ Traceback (most recent call last):
     result = context.run(func, *args)
   File "/usr/local/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
     return function(**arguments)
-  File "/srv/app/main.py", line 208, in post_appointment
+  File "/srv/app/main.py", line 222, in post_appointment
     return services.create_appointment(data, idempotency_key)
            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
   File "/srv/app/services.py", line 91, in create_appointment
@@ -403,11 +403,11 @@ PASSED                                                                          
 tests/fault_injection/test_fault_injection.py::test_fi08_gravacao_lenta_alem_do_tempo_limite 
 ----------------------------------------------- live log call ------------------------------------------------
 WARNING  fault_injection:test_fault_injection.py:244 FALHA INJETADA: consulta de conflito lenta dentro da transação
-ERROR    agendafacil:main.py:141 Falha no banco em POST /appointments: OperationalError('database is locked')
+ERROR    agendafacil:main.py:144 Falha no banco em POST /appointments: OperationalError('database is locked')
 WARNING  fault_injection:test_fault_injection.py:34 RESPOSTA OBSERVADA: HTTP 503 {'error': {'code': 'DATABASE_UNAVAILABLE', 'message': 'Não foi possível acessar os dados. Tente novamente em instantes.'}}
-WARNING  fault_injection:test_fault_injection.py:34 RESPOSTA OBSERVADA: HTTP 201 {'id': 1, 'client_name': 'Maria Silva', 'client_phone': '31999990000', 'service_id': 1, 'service_name': 'Corte masculino', 'starts_at': '2026-12-14T10:00:00', 'ends_at': '2026-12-14T10:30:00', 'status': 'CONFIRMED', 'created_at': '2026-12-06T23:43:50', 'cancelled_at': None}
+WARNING  fault_injection:test_fault_injection.py:34 RESPOSTA OBSERVADA: HTTP 201 {'id': 1, 'client_name': 'Maria Silva', 'client_phone': '31999990000', 'service_id': 1, 'service_name': 'Corte masculino', 'starts_at': '2026-12-14T10:00:00', 'ends_at': '2026-12-14T10:30:00', 'status': 'CONFIRMED', 'created_at': '2026-12-07T01:35:26', 'cancelled_at': None}
 WARNING  fault_injection:test_fault_injection.py:38 AGENDAMENTOS NO BANCO: 1
 PASSED                                                                                                 [100%]
 
---------- Generated html report: file:///srv/evidence/fault-injection/relatorio_20261206_234342.html ---------
-============================================= 8 passed in 1.83s ==============================================
+--------- Generated html report: file:///srv/evidence/fault-injection/relatorio_20261207_013518.html ---------
+============================================= 8 passed in 1.84s ==============================================
