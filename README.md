@@ -56,6 +56,7 @@ Em http://localhost:8000 há uma página para escolher o serviço, ver os horár
 | Assunto | Arquivo |
 |---|---|
 | **Relatório final (PDF, modelo SBC)** | [docs/relatorio-final.pdf](docs/relatorio-final.pdf) |
+| **Vídeo da apresentação** (13 min, MP4) | [docs/video-apresentacao.mp4](docs/video-apresentacao.mp4) |
 | Slides da apresentação em vídeo (PDF) | [docs/slides-apresentacao.pdf](docs/slides-apresentacao.pdf) |
 | Checklist do enunciado (onde está cada item) | [docs/checklist.md](docs/checklist.md) |
 | Funcionalidades, regras de negócio e decisões | [docs/requisitos-e-regras.md](docs/requisitos-e-regras.md) |
