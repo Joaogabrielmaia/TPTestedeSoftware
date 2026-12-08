@@ -63,6 +63,7 @@ Cada item exigido e onde ele está no repositório.
 |---|---|---|
 | Código-fonte, documentação, regras, testes, scripts, resultados e evidências no repositório | Feito | |
 | Instruções de instalação, configuração e execução | Feito | [README.md](../README.md) |
+| Vídeo demonstrativo | Feito | [Google Drive](https://drive.google.com/file/d/1d1hsiABUx-CqfpDExufizGxrHI63xf6V/view?usp=sharing), [cópia no repositório](video-apresentacao.mp4) |
 | Relatório em PDF (não exigido) | Feito | [relatorio-final.pdf](relatorio-final.pdf) |
 | Slides do vídeo (não exigido) | Feito | [slides-apresentacao.pdf](slides-apresentacao.pdf) |
 | Nomes da equipe | Feito | seção "Equipe" do [README.md](../README.md) |

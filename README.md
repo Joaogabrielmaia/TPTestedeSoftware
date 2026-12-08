@@ -2,6 +2,30 @@
 
 API REST de agendamentos para uma barbearia, desenvolvida como Trabalho Final da disciplina de Teste de Software. O foco é avaliar a aplicação com **BDD**, **Fault Injection** e **Teste de Desempenho**.
 
+## 🎥 Vídeo demonstrativo
+
+**[Assistir ao vídeo (13 min)](https://drive.google.com/file/d/1d1hsiABUx-CqfpDExufizGxrHI63xf6V/view?usp=sharing)**, com a aplicação e os testes em execução. Há também uma cópia em [docs/video-apresentacao.mp4](docs/video-apresentacao.mp4).
+
+| Parte | Começa em |
+|---|---|
+| Sistema, regras, tecnologias e demonstração | 0:00 |
+| BDD | 3:16 |
+| Fault Injection | 5:28 |
+| Teste de desempenho | 8:22 |
+| Conclusão: aprendizados, limitações e melhorias | 12:36 |
+
+## Resultados em resumo
+
+- **Testes automatizados:** 176 aprovados (19 execuções de BDD, 8 de Fault Injection e 149 de API).
+- **Desempenho**, em `GET /appointments/availability` (mediana de 3 sessões de 1 minuto):
+
+| Experimento | Tempo médio | p95 | Requisições por segundo | Erros |
+|---|---|---|---|---|
+| A: 10 usuários | 5,87 ms | 10 ms | 32,50 | 0% |
+| B: 30 usuários | 16,28 ms | 100 ms | 94,91 | 0% |
+
+Para rodar, com o Docker Desktop aberto: veja [Executar com Docker](#executar-com-docker-recomendado).
+
 ## O que o sistema faz
 
 Barbearia com um profissional, de segunda a sábado, das 08:00 às 18:00. O uso é pela interface web ou pelo Swagger.
@@ -56,7 +80,7 @@ Em http://localhost:8000 há uma página para escolher o serviço, ver os horár
 | Assunto | Arquivo |
 |---|---|
 | **Relatório final (PDF, modelo SBC)** | [docs/relatorio-final.pdf](docs/relatorio-final.pdf) |
-| **Vídeo da apresentação** (13 min, MP4) | [docs/video-apresentacao.mp4](docs/video-apresentacao.mp4) |
+| **Vídeo demonstrativo** (13 min) | [Google Drive](https://drive.google.com/file/d/1d1hsiABUx-CqfpDExufizGxrHI63xf6V/view?usp=sharing) e [docs/video-apresentacao.mp4](docs/video-apresentacao.mp4) |
 | Slides da apresentação em vídeo (PDF) | [docs/slides-apresentacao.pdf](docs/slides-apresentacao.pdf) |
 | Checklist do enunciado (onde está cada item) | [docs/checklist.md](docs/checklist.md) |
 | Funcionalidades, regras de negócio e decisões | [docs/requisitos-e-regras.md](docs/requisitos-e-regras.md) |
@@ -88,6 +112,8 @@ Os relatórios `.html` precisam ser baixados e abertos no navegador (o GitHub mo
 Pré-requisito: Docker Desktop aberto.
 
 ```bash
+git clone https://github.com/Joaogabrielmaia/TPTestedeSoftware.git
+cd TPTestedeSoftware
 docker compose up --build
 ```
 
@@ -191,3 +217,8 @@ docs/           documentação
 - As regras de negócio se mantiveram nos cenários testados, inclusive com 20 pedidos simultâneos para o mesmo horário.
 - Falhas antes do `COMMIT` não deixam dados parciais. Uma falha **depois** dele grava o agendamento e responde erro; para o cliente poder repetir sem prejuízo, implementamos a chave de idempotência (`Idempotency-Key`).
 - Com 10 e 30 usuários não houve erros. O p95 (mediana de 3 sessões) subiu de 10 para 100 ms. Com 30 usuários ele variou de 43 a 180 ms entre as sessões; repetindo a carga com 2 CPUs, ficou em 11 ou 12 ms. Detalhes em [docs/desempenho.md](docs/desempenho.md).
+
+## Limitações e próximos passos
+
+- **Limitações:** não há login; o SQLite grava um pedido de cada vez; as cargas foram curtas, com poucos dados e sem teste de estresse; a variação do p95 no experimento B não teve a causa identificada.
+- **Próximos passos:** autenticação, PostgreSQL, monitoramento, backups e testes mais longos até achar o limite da aplicação.
